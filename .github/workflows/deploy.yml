@@ -32,6 +32,7 @@ jobs:
       - name: Build static frontend
         env:
           VITE_BASE_PATH: /bioseal-evm/
+          VITE_STATIC_DEMO: 'true'
         run: npm run build
 
       - name: Upload artifact

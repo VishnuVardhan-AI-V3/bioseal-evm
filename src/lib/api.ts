@@ -11,6 +11,14 @@ import type {
   TallyResult,
   UserRole,
 } from '../types';
+import { staticDemo } from './staticDemo';
+
+function isStaticDemo(): boolean {
+  return (
+    import.meta.env.VITE_STATIC_DEMO === 'true' ||
+    (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io'))
+  );
+}
 
 // In-memory auth token ONLY (never stored in localStorage/sessionStorage per security best practice)
 let activeToken: string | null = null;
@@ -100,26 +108,36 @@ export async function encryptBallotLocally(
 // ---------------------------------------------------------------------------
 
 export const api = {
-  getOverview: () => apiFetch<ElectionOverviewResponse>('/api/overview'),
+  getOverview: () =>
+    isStaticDemo()
+      ? staticDemo.getOverview()
+      : apiFetch<ElectionOverviewResponse>('/api/overview'),
 
   requestMfa: (role: Exclude<UserRole, 'voter'>) =>
-    apiFetch<{
-      challengeId: string;
-      pilotVerificationCode: string;
-      expiresAt: string;
-      roleLabel: string;
-    }>('/api/auth/mfa/request', {
-      method: 'POST',
-      body: JSON.stringify({ role }),
-    }),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.requestMfa(role))
+      : apiFetch<{
+          challengeId: string;
+          pilotVerificationCode: string;
+          expiresAt: string;
+          roleLabel: string;
+        }>('/api/auth/mfa/request', {
+          method: 'POST',
+          body: JSON.stringify({ role }),
+        }),
 
   verifyMfa: (challengeId: string, code: string) =>
-    apiFetch<AuthSession>('/api/auth/mfa/verify', {
-      method: 'POST',
-      body: JSON.stringify({ challengeId, code }),
-    }),
+    isStaticDemo()
+      ? Promise.resolve().then(() => staticDemo.verifyMfa(challengeId, code))
+      : apiFetch<AuthSession>('/api/auth/mfa/verify', {
+          method: 'POST',
+          body: JSON.stringify({ challengeId, code }),
+        }),
 
-  logout: () => apiFetch<{ ok: boolean }>('/api/auth/logout', { method: 'POST' }),
+  logout: () =>
+    isStaticDemo()
+      ? Promise.resolve({ ok: true })
+      : apiFetch<{ ok: boolean }>('/api/auth/logout', { method: 'POST' }),
 
   identifyVoter: (payload: {
     stationId: string;
@@ -127,10 +145,12 @@ export const api = {
     deviceIdOverride?: string;
     livenessDetected?: boolean;
   }) =>
-    apiFetch<import('../types').IdentifyVoterResponse>('/api/vote/identify', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.identifyVoter(payload))
+      : apiFetch<import('../types').IdentifyVoterResponse>('/api/vote/identify', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        }),
 
   castVote: (payload: {
     stationId: string;
@@ -141,13 +161,17 @@ export const api = {
     livenessDetected?: boolean;
     simulateInterrupt?: boolean;
   }) =>
-    apiFetch<CastVoteResponse>('/api/vote/cast', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.castVote(payload))
+      : apiFetch<CastVoteResponse>('/api/vote/cast', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        }),
 
   getEnrollmentVoters: () =>
-    apiFetch<{ voters: DecryptedVoterProfile[] }>('/api/enrollment/voters'),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.getEnrollmentVoters())
+      : apiFetch<{ voters: DecryptedVoterProfile[] }>('/api/enrollment/voters'),
 
   enrollVoter: (payload: {
     voter_id: string;
@@ -157,103 +181,136 @@ export const api = {
     constituency_id: string;
     fingerScans: Array<{ fingerSlot: FingerSlot; fingerSignal: string }>;
   }) =>
-    apiFetch<{ ok: boolean; error?: string; code?: string; duplicateVoterId?: string }>(
-      '/api/enrollment/voters',
-      {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      }
-    ),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.enrollVoter(payload))
+      : apiFetch<{ ok: boolean; error?: string; code?: string; duplicateVoterId?: string }>(
+          '/api/enrollment/voters',
+          {
+            method: 'POST',
+            body: JSON.stringify(payload),
+          }
+        ),
 
-  getReferrals: () => apiFetch<{ referrals: ReferralCase[] }>('/api/polling/referrals'),
+  getReferrals: () =>
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.getReferrals())
+      : apiFetch<{ referrals: ReferralCase[] }>('/api/polling/referrals'),
 
   createManualReferral: (stationId: string, reason: ReferralCase['reason']) =>
-    apiFetch<{ ok: boolean; referral: ReferralCase }>('/api/polling/referrals', {
-      method: 'POST',
-      body: JSON.stringify({ stationId, reason }),
-    }),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.createManualReferral(stationId, reason))
+      : apiFetch<{ ok: boolean; referral: ReferralCase }>('/api/polling/referrals', {
+          method: 'POST',
+          body: JSON.stringify({ stationId, reason }),
+        }),
 
   resolveReferral: (id: string, action: 'approve_alt_token' | 'reject', note: string) =>
-    apiFetch<{ ok: boolean; issuedAltToken?: string; referral: ReferralCase }>(
-      `/api/polling/referrals/${encodeURIComponent(id)}/resolve`,
-      {
-        method: 'POST',
-        body: JSON.stringify({ action, note }),
-      }
-    ),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.resolveReferral(id, action, note))
+      : apiFetch<{ ok: boolean; issuedAltToken?: string; referral: ReferralCase }>(
+          `/api/polling/referrals/${encodeURIComponent(id)}/resolve`,
+          {
+            method: 'POST',
+            body: JSON.stringify({ action, note }),
+          }
+        ),
 
   controlDevice: (stationId: string, action: 'fail' | 'swap_standby') =>
-    apiFetch<{ ok: boolean; message: string }>('/api/polling/device', {
-      method: 'POST',
-      body: JSON.stringify({ stationId, action }),
-    }),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.controlDevice(stationId, action))
+      : apiFetch<{ ok: boolean; message: string }>('/api/polling/device', {
+          method: 'POST',
+          body: JSON.stringify({ stationId, action }),
+        }),
 
   getAdminDatabases: () =>
-    apiFetch<{
-      voterDbMasked: PublicVoterSummary[];
-      ballotDbEncrypted: BallotRecordPublic[];
-      credentialsIsolated: boolean;
-      voterDbEngine: string;
-      ballotDbEngine: string;
-    }>('/api/admin/databases'),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.getAdminDatabases())
+      : apiFetch<{
+          voterDbMasked: PublicVoterSummary[];
+          ballotDbEncrypted: BallotRecordPublic[];
+          credentialsIsolated: boolean;
+          voterDbEngine: string;
+          ballotDbEngine: string;
+        }>('/api/admin/databases'),
 
   getAuditLog: () =>
-    apiFetch<{
-      entries: AuditLogEntry[];
-      chain: { intact: boolean; brokenAtSeq: number | null; totalEntries: number };
-    }>('/api/admin/audit'),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.getAuditLog())
+      : apiFetch<{
+          entries: AuditLogEntry[];
+          chain: { intact: boolean; brokenAtSeq: number | null; totalEntries: number };
+        }>('/api/admin/audit'),
 
   verifyAuditChain: () =>
-    apiFetch<{ intact: boolean; brokenAtSeq: number | null; totalEntries: number }>(
-      '/api/admin/audit/verify'
-    ),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.verifyAuditChain())
+      : apiFetch<{ intact: boolean; brokenAtSeq: number | null; totalEntries: number }>(
+          '/api/admin/audit/verify'
+        ),
 
   toggleNetwork: (online: boolean) =>
-    apiFetch<{ ok: boolean; networkOnline: boolean }>('/api/admin/network', {
-      method: 'POST',
-      body: JSON.stringify({ online }),
-    }),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.toggleNetwork(online))
+      : apiFetch<{ ok: boolean; networkOnline: boolean }>('/api/admin/network', {
+          method: 'POST',
+          body: JSON.stringify({ online }),
+        }),
 
   toggleTamperTest: (enable: boolean) =>
-    apiFetch<{ ok: boolean; message: string; tamperedCount: number }>('/api/admin/tamper-test', {
-      method: 'POST',
-      body: JSON.stringify({ enable }),
-    }),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.toggleTamperTest(enable))
+      : apiFetch<{ ok: boolean; message: string; tamperedCount: number }>('/api/admin/tamper-test', {
+          method: 'POST',
+          body: JSON.stringify({ enable }),
+        }),
 
   setPollingStatus: (status: 'open' | 'closed') =>
-    apiFetch<{ ok: boolean; pollingStatus: 'open' | 'closed' }>('/api/authority/polling-status', {
-      method: 'POST',
-      body: JSON.stringify({ status }),
-    }),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.setPollingStatus(status))
+      : apiFetch<{ ok: boolean; pollingStatus: 'open' | 'closed' }>('/api/authority/polling-status', {
+          method: 'POST',
+          body: JSON.stringify({ status }),
+        }),
 
   getCustodianEscrow: () =>
-    apiFetch<{
-      custodians: Array<{
-        id: string;
-        name: string;
-        title: string;
-        shareIndex: number;
-        shareFingerprint: string;
-        shareValue: string;
-      }>;
-    }>('/api/authority/custodian-escrow'),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.getCustodianEscrow())
+      : apiFetch<{
+          custodians: Array<{
+            id: string;
+            name: string;
+            title: string;
+            shareIndex: number;
+            shareFingerprint: string;
+            shareValue: string;
+          }>;
+        }>('/api/authority/custodian-escrow'),
 
   approveCustodianShare: (custodianId: string, share: string) =>
-    apiFetch<{ ok: boolean; approvalsCount: number }>('/api/authority/custodian-approve', {
-      method: 'POST',
-      body: JSON.stringify({ custodianId, share }),
-    }),
+    isStaticDemo()
+      ? Promise.resolve().then(() => staticDemo.approveCustodianShare(custodianId, share))
+      : apiFetch<{ ok: boolean; approvalsCount: number }>('/api/authority/custodian-approve', {
+          method: 'POST',
+          body: JSON.stringify({ custodianId, share }),
+        }),
 
   resetCustodianApprovals: () =>
-    apiFetch<{ ok: boolean }>('/api/authority/custodian-reset', { method: 'POST' }),
+    isStaticDemo()
+      ? Promise.resolve(staticDemo.resetCustodianApprovals())
+      : apiFetch<{ ok: boolean }>('/api/authority/custodian-reset', { method: 'POST' }),
 
   decryptTally: () =>
-    apiFetch<{ ok: boolean; tally: TallyResult }>('/api/authority/decrypt-tally', {
-      method: 'POST',
-    }),
+    isStaticDemo()
+      ? staticDemo.decryptTally()
+      : apiFetch<{ ok: boolean; tally: TallyResult }>('/api/authority/decrypt-tally', {
+          method: 'POST',
+        }),
 
   resetPilot: () =>
-    apiFetch<{ ok: boolean; overview: ElectionOverviewResponse }>('/api/authority/reset-pilot', {
-      method: 'POST',
-    }),
+    isStaticDemo()
+      ? staticDemo.resetPilot()
+      : apiFetch<{ ok: boolean; overview: ElectionOverviewResponse }>('/api/authority/reset-pilot', {
+          method: 'POST',
+        }),
 };
