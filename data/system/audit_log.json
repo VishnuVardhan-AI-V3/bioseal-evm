@@ -1,0 +1,120 @@
+[
+  {
+    "seq": 1,
+    "event_id": "EVT-00001-E312",
+    "timestamp": "2026-12-28T06:52:07.681Z",
+    "event_type": "SYSTEM_INITIALIZED",
+    "severity": "info",
+    "actor_role": "system",
+    "summary": "Dual databases initialized with separate encryption keys. Election keypair fingerprint 7BED718B93E13B4E.",
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "entry_hash": "1f85744f30da35fe596d972548922656753231a032517ab967b5ca9ace50f8ef"
+  },
+  {
+    "seq": 2,
+    "event_id": "EVT-00002-76C7",
+    "timestamp": "2026-12-28T06:52:07.681Z",
+    "event_type": "KEY_CEREMONY_SPLIT",
+    "severity": "security",
+    "actor_role": "election_authority",
+    "summary": "Private decryption key encrypted and split across 3 authorized custodians (2-of-3 Shamir threshold).",
+    "prev_hash": "1f85744f30da35fe596d972548922656753231a032517ab967b5ca9ace50f8ef",
+    "entry_hash": "5dd99a8a3676ecb9698b8ea687271d5422b91d7d278cffc1da492adfdb201212"
+  },
+  {
+    "seq": 3,
+    "event_id": "EVT-00003-75DE",
+    "timestamp": "2026-12-28T06:52:07.681Z",
+    "event_type": "POLLING_OPENED",
+    "severity": "info",
+    "actor_role": "election_authority",
+    "summary": "Mock election pilot opened across 3 constituencies and 4 authorized biometric polling stations.",
+    "prev_hash": "5dd99a8a3676ecb9698b8ea687271d5422b91d7d278cffc1da492adfdb201212",
+    "entry_hash": "8586dab27387073498ed35388b62c0ea991bc04d6cdde422557e9cae443bf01a"
+  },
+  {
+    "seq": 4,
+    "event_id": "EVT-00004-0403",
+    "timestamp": "2026-12-28T06:52:17.125Z",
+    "event_type": "STAFF_MFA_REQUESTED",
+    "severity": "info",
+    "actor_role": "enrollment_officer",
+    "summary": "Issued one-time 6-digit MFA challenge for Enrollment Officer (Registrar).",
+    "prev_hash": "8586dab27387073498ed35388b62c0ea991bc04d6cdde422557e9cae443bf01a",
+    "entry_hash": "44d5841243e10b9feb0610e5ca0e58df4974d6a1c1878ca98a67a32e41db158d"
+  },
+  {
+    "seq": 5,
+    "event_id": "EVT-00005-0A7A",
+    "timestamp": "2026-12-28T06:52:17.130Z",
+    "event_type": "STAFF_SIGN_IN",
+    "severity": "info",
+    "actor_role": "enrollment_officer",
+    "summary": "Enrollment Officer (Registrar) authenticated via MFA.",
+    "prev_hash": "44d5841243e10b9feb0610e5ca0e58df4974d6a1c1878ca98a67a32e41db158d",
+    "entry_hash": "0b528d1c5e1e3d2264b5da88ce724d3a5a458a67f0432f6ad1a09ad71100f681"
+  },
+  {
+    "seq": 6,
+    "event_id": "EVT-00006-7841",
+    "timestamp": "2026-12-28T06:52:17.142Z",
+    "event_type": "STAFF_SIGN_OUT",
+    "severity": "info",
+    "actor_role": "enrollment_officer",
+    "summary": "Enrollment Officer (Registrar) signed out cleanly.",
+    "prev_hash": "0b528d1c5e1e3d2264b5da88ce724d3a5a458a67f0432f6ad1a09ad71100f681",
+    "entry_hash": "ce9dfb0df2b6c7a5cf040ec7150cf190f0c0bf241e132bd181a5449fe41e3757"
+  },
+  {
+    "seq": 7,
+    "event_id": "EVT-00007-790F",
+    "timestamp": "2026-12-28T10:04:15.789Z",
+    "event_type": "BIOMETRIC_MATCH_VERIFIED",
+    "severity": "info",
+    "actor_role": "system",
+    "station_id": "STN-B01",
+    "constituency_id": "CONST-MAIN",
+    "summary": "1:N fingerprint lookup matched enrolled record VTR-2026-1002 (99.84% confidence, 95ms). Eligible to cast vote.",
+    "prev_hash": "ce9dfb0df2b6c7a5cf040ec7150cf190f0c0bf241e132bd181a5449fe41e3757",
+    "entry_hash": "767eafb8315398e32d89069a2f55fea5e0fc00e71ccbb9673c9948441ed560bf"
+  },
+  {
+    "seq": 8,
+    "event_id": "EVT-00008-B7F4",
+    "timestamp": "2026-12-28T10:04:15.804Z",
+    "event_type": "DUPLICATE_VOTE_BLOCKED",
+    "severity": "security",
+    "actor_role": "system",
+    "station_id": "STN-B01",
+    "constituency_id": "CONST-MAIN",
+    "summary": "Blocked duplicate vote attempt by matched voter VTR-2026-1001 (already voted).",
+    "prev_hash": "767eafb8315398e32d89069a2f55fea5e0fc00e71ccbb9673c9948441ed560bf",
+    "entry_hash": "ff3dc4a16478dfe3b872e3a6ad8085e7e5e732b5c80867588c71dca325577f05"
+  },
+  {
+    "seq": 9,
+    "event_id": "EVT-00009-92F9",
+    "timestamp": "2026-12-28T10:04:15.812Z",
+    "event_type": "BIOMETRIC_NO_MATCH",
+    "severity": "warning",
+    "actor_role": "system",
+    "station_id": "STN-B01",
+    "constituency_id": "CONST-MAIN",
+    "summary": "Biometric 1:N lookup failed (attempt 1 of 3). No matching enrolled template found.",
+    "prev_hash": "ff3dc4a16478dfe3b872e3a6ad8085e7e5e732b5c80867588c71dca325577f05",
+    "entry_hash": "b7a78417be65f2d16079e69ebb31f15f4435623c0755ae859b586897a8916b07"
+  },
+  {
+    "seq": 10,
+    "event_id": "EVT-00010-1BC1",
+    "timestamp": "2026-12-28T10:11:48.236Z",
+    "event_type": "BIOMETRIC_MATCH_VERIFIED",
+    "severity": "info",
+    "actor_role": "system",
+    "station_id": "STN-B01",
+    "constituency_id": "CONST-MAIN",
+    "summary": "1:N fingerprint lookup matched enrolled record VTR-2026-1002 (99.84% confidence, 95ms). Eligible to cast vote.",
+    "prev_hash": "b7a78417be65f2d16079e69ebb31f15f4435623c0755ae859b586897a8916b07",
+    "entry_hash": "d965fa3824040f2dc8a11f5256be9a6f85b620a6a085a29fcb416742cdffd774"
+  }
+]

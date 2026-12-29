@@ -1,0 +1,268 @@
+{
+  "electionTitle": "2026 Municipal Biometric Mock Election Pilot",
+  "pollingStatus": "open",
+  "networkOnline": true,
+  "retentionDays": 90,
+  "constituencies": [
+    {
+      "id": "CONST-MAIN",
+      "name": "Unified Polling Booth — All Voters",
+      "code": "B01",
+      "region": "Central Zone",
+      "stationIds": [
+        "STN-B01"
+      ]
+    }
+  ],
+  "parties": [
+    {
+      "id": "PTY-CANOPY",
+      "code": "A",
+      "shortName": "Canopy Alliance",
+      "color": "#1B4332",
+      "symbol": "leaf",
+      "name": {
+        "en": "Canopy Civic Alliance",
+        "hi": "कैनोपी नागरिक गठबंधन",
+        "te": "కానోపీ పౌర కూటమి"
+      },
+      "manifestoLine": {
+        "en": "Environmental stewardship & local water security",
+        "hi": "पर्यावरण संरक्षण एवं स्थानीय जल सुरक्षा",
+        "te": "పర్యావరణ పరిరక్షణ & స్థానిక నీటి భద్రత"
+      }
+    },
+    {
+      "id": "PTY-BRIDGE",
+      "code": "B",
+      "shortName": "Civic Bridge",
+      "color": "#2C4A5E",
+      "symbol": "bridge",
+      "name": {
+        "en": "Civic Bridge Party",
+        "hi": "सिविक ब्रिज पार्टी",
+        "te": "సివిక్ బ్రిడ్జ్ పార్టీ"
+      },
+      "manifestoLine": {
+        "en": "Public transit, clinics & rural connectivity",
+        "hi": "सार्वजनिक परिवहन, स्वास्थ्य एवं ग्रामीण संपर्क",
+        "te": "ప్రజా రవాణా, వైద్యం & గ్రామీణ అనుసంధానం"
+      }
+    },
+    {
+      "id": "PTY-BEACON",
+      "code": "C",
+      "shortName": "Commons Beacon",
+      "color": "#8F5B12",
+      "symbol": "beacon",
+      "name": {
+        "en": "Commons Beacon Front",
+        "hi": "कॉमन्स बीकन मोर्चा",
+        "te": "కామన్స్ బీకన్ ఫ్రంట్"
+      },
+      "manifestoLine": {
+        "en": "Transparent budgets & public school investment",
+        "hi": "पारदर्शी बजट एवं सार्वजनिक विद्यालय सुधार",
+        "te": "పారదర్శక బడ్జెట్ & ప్రభుత్వ పాఠశాలల అభివృద్ధి"
+      }
+    },
+    {
+      "id": "PTY-WHEEL",
+      "code": "D",
+      "shortName": "Guild & Progress",
+      "color": "#5B4636",
+      "symbol": "wheel",
+      "name": {
+        "en": "Artisan & Progress Party",
+        "hi": "कारीगर एवं प्रगति दल",
+        "te": "కార్మిక & ప్రగతి పార్టీ"
+      },
+      "manifestoLine": {
+        "en": "Small enterprise credit & skilled employment",
+        "hi": "लघु उद्योग ऋण एवं कौशल रोजगार",
+        "te": "చిన్న వ్యాపార రుణాలు & నైపుణ్య ఉపాధి"
+      }
+    },
+    {
+      "id": "PTY-LAMP",
+      "code": "E",
+      "shortName": "Heritage Forum",
+      "color": "#6E3B3B",
+      "symbol": "lamp",
+      "name": {
+        "en": "Citizens Heritage Forum",
+        "hi": "नागरिक विरासत मंच",
+        "te": "పౌర వారసత్వ వేదిక"
+      },
+      "manifestoLine": {
+        "en": "Civic libraries, elder care & neighborhood safety",
+        "hi": "नागरिक पुस्तकालय, वरिष्ठ देखभाल एवं सुरक्षा",
+        "te": "పౌర గ్రంథాలయాలు, వృద్ధుల సంరక్షణ & భద్రత"
+      }
+    },
+    {
+      "id": "PTY-NOTA",
+      "code": "F",
+      "shortName": "NOTA",
+      "color": "#535D57",
+      "symbol": "nota",
+      "name": {
+        "en": "None of the Above (NOTA)",
+        "hi": "उपरोक्त में से कोई नहीं (नोटा)",
+        "te": "పైవేవీ కావు (నోటా)"
+      },
+      "manifestoLine": {
+        "en": "Formal abstention recorded anonymously",
+        "hi": "गुमनाम रूप से औपचारिक असहमति दर्ज करें",
+        "te": "గోప్యంగా తటస్థ ఓటు నమోదు చేయండి"
+      }
+    }
+  ],
+  "stations": [
+    {
+      "id": "STN-B01",
+      "name": "Central Unified Polling Station — Booth 1 (All Voters)",
+      "code": "B01",
+      "constituencyId": "CONST-MAIN",
+      "deviceId": "DEV-BIO-101",
+      "status": "active"
+    }
+  ],
+  "devices": [
+    {
+      "id": "DEV-BIO-101",
+      "serialNumber": "CS-OPT-4401A",
+      "model": "CivicOptic L2 Capacitive",
+      "stationId": "STN-B01",
+      "authorized": true,
+      "status": "online",
+      "livenessCheck": true,
+      "lastHeartbeat": "2026-12-28T09:54:24.305Z",
+      "firmwareVersion": "3.2.1-signed"
+    },
+    {
+      "id": "DEV-BIO-900",
+      "serialNumber": "CS-OPT-9990S",
+      "model": "CivicOptic L2 Standby Spare",
+      "stationId": "RESERVE",
+      "authorized": true,
+      "status": "standby",
+      "livenessCheck": true,
+      "lastHeartbeat": "2026-12-28T09:54:24.305Z",
+      "firmwareVersion": "3.2.1-signed"
+    }
+  ],
+  "referrals": [],
+  "altTokens": [],
+  "matchDurationsMs": [
+    640,
+    715,
+    592
+  ],
+  "duplicateAttemptsBlocked": 1,
+  "failedAttemptCounters": {
+    "STN-B01": 0
+  },
+  "tamperedBackup": null,
+  "custodianApprovals": {},
+  "tally": null,
+  "demoFixtures": [
+    {
+      "label": "Raghavendra Rao (Eligible · Booth 1)",
+      "description": "VTR-2026-1002 · Northridge · Right Thumb & Left Thumb enrolled.",
+      "voterId": "VTR-2026-1002",
+      "constituencyId": "CONST-MAIN",
+      "fingerSlot": "right_thumb",
+      "fingerSignal": "FP-NR-1002-RT-GAMMA",
+      "category": "eligible"
+    },
+    {
+      "label": "Meera Krishnan (Eligible · Booth 1)",
+      "description": "VTR-2026-1003 · Northridge · Right Index & Left Index enrolled.",
+      "voterId": "VTR-2026-1003",
+      "constituencyId": "CONST-MAIN",
+      "fingerSlot": "right_index",
+      "fingerSignal": "FP-NR-1003-RI-EPSILON",
+      "category": "eligible"
+    },
+    {
+      "label": "Vikramaditya Nair (Eligible · Booth 1)",
+      "description": "VTR-2026-1004 · Northridge · Right Thumb & Right Middle enrolled.",
+      "voterId": "VTR-2026-1004",
+      "constituencyId": "CONST-MAIN",
+      "fingerSlot": "right_thumb",
+      "fingerSignal": "FP-NR-1004-RT-ETA",
+      "category": "eligible"
+    },
+    {
+      "label": "Siddharth Verma (Eligible · Booth 1)",
+      "description": "VTR-2026-2001 · Westgate · Right Thumb & Left Index enrolled.",
+      "voterId": "VTR-2026-2001",
+      "constituencyId": "CONST-MAIN",
+      "fingerSlot": "right_thumb",
+      "fingerSignal": "FP-WG-2001-RT-LAMBDA",
+      "category": "eligible"
+    },
+    {
+      "label": "Harpreet Gill (Eligible · Booth 1)",
+      "description": "VTR-2026-2003 · Westgate · Right Thumb & Left Thumb enrolled.",
+      "voterId": "VTR-2026-2003",
+      "constituencyId": "CONST-MAIN",
+      "fingerSlot": "right_thumb",
+      "fingerSignal": "FP-WG-2003-RT-OMICRON",
+      "category": "eligible"
+    },
+    {
+      "label": "Priya Nallabothula (Eligible · Booth 1)",
+      "description": "VTR-2026-3001 · Eastbrook · Right Thumb & Right Index enrolled.",
+      "voterId": "VTR-2026-3001",
+      "constituencyId": "CONST-MAIN",
+      "fingerSlot": "right_thumb",
+      "fingerSignal": "FP-EB-3001-RT-RHO",
+      "category": "eligible"
+    },
+    {
+      "label": "Arjun Kulkarni (Eligible · Booth 1)",
+      "description": "VTR-2026-3002 · Eastbrook · Right Thumb & Left Thumb enrolled.",
+      "voterId": "VTR-2026-3002",
+      "constituencyId": "CONST-MAIN",
+      "fingerSlot": "right_thumb",
+      "fingerSignal": "FP-EB-3002-RT-TAU",
+      "category": "eligible"
+    },
+    {
+      "label": "Ananya Deshmukh (Already Voted · Booth 1)",
+      "description": "VTR-2026-1001 · Triggers FR-09 duplicate vote block.",
+      "voterId": "VTR-2026-1001",
+      "constituencyId": "CONST-MAIN",
+      "fingerSlot": "right_thumb",
+      "fingerSignal": "FP-NR-1001-RT-ALPHA",
+      "category": "already_voted"
+    },
+    {
+      "label": "Kavitha Subramanian (Already Voted · Booth 1)",
+      "description": "VTR-2026-1005 · Triggers FR-09 duplicate vote block.",
+      "voterId": "VTR-2026-1005",
+      "constituencyId": "CONST-MAIN",
+      "fingerSlot": "right_thumb",
+      "fingerSignal": "FP-NR-1005-RT-IOTA",
+      "category": "already_voted"
+    },
+    {
+      "label": "Farah Siddiqui (Already Voted · Booth 1)",
+      "description": "VTR-2026-2002 · Triggers FR-09 duplicate vote block.",
+      "voterId": "VTR-2026-2002",
+      "constituencyId": "CONST-MAIN",
+      "fingerSlot": "right_thumb",
+      "fingerSignal": "FP-WG-2002-RT-NU",
+      "category": "already_voted"
+    },
+    {
+      "label": "Unregistered Citizen Print",
+      "description": "No matching template in DB. Triggers 3-attempt referral flow.",
+      "fingerSlot": "right_thumb",
+      "fingerSignal": "FP-UNKNOWN-CITIZEN-999",
+      "category": "unregistered"
+    }
+  ]
+}

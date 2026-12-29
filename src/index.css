@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F5F3EE;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EFECE6;
+  --color-ink: #1C2421;
+  --color-ink-secondary: #535D57;
+  --color-ink-muted: #6C756F;
+  --color-rule: #DDDAD2;
+  --color-rule-strong: #C9C4B8;
+
+  --color-forest: #1B4332;
+  --color-forest-hover: #143326;
+  --color-forest-soft: #E9F0EC;
+  --color-slate-accent: #2C4A5E;
+  --color-slate-soft: #EBF1F4;
+  --color-ochre: #8F5B12;
+  --color-ochre-soft: #F7EFE2;
+  --color-rust: #8E2A2A;
+  --color-rust-soft: #F6E9E9;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: var(--color-forest);
+  }
+}
+
+/* Subtle tactile biometric scan sweep using compositor-only transform/opacity */
+@keyframes bio-scan-sweep {
+  0% {
+    transform: translateY(-48px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+}
+
+.animate-bio-scan {
+  animation: bio-scan-sweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bio-scan {
+    animation: none;
+  }
+}
+
+/* Smooth print styling for certified tally report */
+@media print {
+  header, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

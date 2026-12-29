@@ -1,0 +1,6 @@
+{
+  "name": "CivicSeal EVM — Biometric Election Security Platform",
+  "description": "Biometric identity verification and cryptographic dual-database election security platform with 1:N fingerprint matching, separate encrypted ballot storage, role-based access control, tamper-evident audit logs, and multi-custodian tally decryption.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
